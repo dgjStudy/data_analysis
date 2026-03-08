@@ -39,4 +39,25 @@ print(pc_data_year)
 pc_data_loc = pc_data.groupby(['loc_code', 'loc_code_name'])['stores_count'].sum().reset_index()
 print(pc_data_loc)
 
+# pyplot을 통한 데이터 시각화 단계
+# plt라는 이름으로 불러온 pyplot 라이브러리에 데이터 및 관련 설정을 작성
+plt.rcParams['font.family'] = 'Malgun Gothic' # 그래프가 그려질 폰트 설정(한글 맞춤)(* 내 기억상으론 폰트 맞추는 코드가 이런 식이 아니었었는데, 다른 방법이 있는거야?)
+
+# 선형 그래프 그리기
+plt.figure(figsize=(10, 5)) # 그래프가 그려질 영역의 크기 설정
+plt.plot(pc_data_year['year_code'].astype(str), pc_data_year['stores_count'], marker='o') # 데이터가 그려질 기준 및 마커 여부(점) 지정. x-y순
+# 제목, x축 제목, y축 제목
+plt.title('연도-분기별 PC방 점포수 추이') 
+plt.xlabel('년-분기')
+plt.ylabel('점포수')
+plt.xticks(rotation=45) # x축 항목 기울임 적용(서로 겹치면 안되니까)
+
+# 막대형 그래프 그리기
+plt.figure(figsize=(12, 6))
+plt.bar(pc_data_loc['loc_code_name'], pc_data_loc['stores_count']) # bar형 그래프 기준 설정. x-y순
+plt.title('자치구별 PC방 점포수')
+plt.xlabel('자치구')
+plt.ylabel('점포수')
+plt.xticks(rotation=45)
+
 plt.show()
